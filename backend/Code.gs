@@ -60,7 +60,8 @@ function setupDatabase(spreadsheetId){
   const folder=rootFolder_();
   return {success:true,spreadsheetUrl:ss.getUrl(),rootFolderId:folder.getId(),message:'Database siap.'};
 }
-function db_(){const id=PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');if(!id)throw Error('Jalankan setupDatabase() dahulu dari Apps Script Editor.');return SpreadsheetApp.openById(id);}
+let dbCache_=null;
+function db_(){if(dbCache_)return dbCache_;const id=PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');if(!id)throw Error('Jalankan setupDatabase() dahulu dari Apps Script Editor.');dbCache_=SpreadsheetApp.openById(id);return dbCache_;}
 function rows_(name){const sh=db_().getSheetByName(name),v=sh.getDataRange().getValues();if(v.length<2)return [];const headers=v[0];return v.slice(1).filter(r=>r.some(x=>x!==''&&x!==null)).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]])));}
 function writeRows_(name,headers,rows){const sh=db_().getSheetByName(name);if(sh.getLastRow()>1)sh.getRange(2,1,sh.getLastRow()-1,headers.length).clearContent();if(rows.length)sh.getRange(2,1,rows.length,headers.length).setValues(rows.map(o=>headers.map(h=>o[h]??'')));}
 function today_(){return Utilities.formatDate(new Date(),'Asia/Jakarta','yyyy-MM-dd');}
