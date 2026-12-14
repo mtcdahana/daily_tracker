@@ -48,8 +48,9 @@ textarea { resize: vertical; }
 .secondary:hover { background: #ccdeea; }
 .danger { color: var(--red); background: #f9eae7; }
 .topbar { position: sticky; z-index: 4; top: 0; display: flex; height: 56px; align-items: center; justify-content: space-between; padding: 0 max(16px, calc((100% - 1120px) / 2)); background: #fff; border-bottom: 1px solid var(--line); }
-.top-brand { font-size: 14px; font-weight: 750; letter-spacing: -.02em; }
-.top-brand .brand { margin-left: 5px; font-size: 10px; }
+.top-brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 750; letter-spacing: -.02em; }
+.top-logo { height: 32px; width: auto; display: block; object-fit: contain; }
+.top-brand .brand { font-size: 10px; }
 .top-user { display: flex; align-items: center; gap: 9px; }
 .avatar { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; background: #dce9f1; color: #25384b; font-weight: 700; }
 .shell { width: min(1120px, 100%); margin: auto; padding: 20px 20px 72px; }
@@ -119,6 +120,7 @@ td { font-size: 12px; }
 .subtabs button.active { color: #fff; background: var(--green); }
 @media (max-width: 680px) {
   .topbar { height: 52px; padding: 0 12px; }
+  .top-logo { height: 28px; }
   .top-brand .brand { display: none; }
   .top-user { gap: 7px; }
   .top-user .user-name { display: none; }
