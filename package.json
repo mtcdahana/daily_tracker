@@ -1,0 +1,1 @@
+{"name":"maintenance-daily-tracker","private":true,"version":"1.0.0","scripts":{"start":"node local-server.js"}}
